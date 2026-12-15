@@ -624,7 +624,7 @@ export default function App() {
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          padding: '24px 64px',
+          padding: '16px 20px',
           backgroundColor: 'transparent',
           zIndex: 20
         }}>
@@ -718,7 +718,7 @@ export default function App() {
           <h1 style={{
             fontSize: 'clamp(28px, 6vw, 56px)',
             fontWeight: '300',
-            letterSpacing: '0.22em',
+            letterSpacing: 'clamp(0.05em, 2vw, 0.22em)',
             margin: '0 0 28px 0',
             color: '#0f172a',
             textTransform: 'uppercase'
