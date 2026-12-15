@@ -1,0 +1,31 @@
+# Dependencies (Heavy folders - DO NOT PUSH)
+node_modules/
+venv/
+env/
+ENV/
+
+# Build & Output Folders
+dist/
+build/
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment & Secret Keys
+.env
+.env.local
+
+# IDE & System Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+postings.csv
+*.csv
