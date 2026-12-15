@@ -553,49 +553,29 @@ body {
    MOBILE RESPONSIVE FIX (Screens <= 768px)
    ========================================== */
 @media (max-width: 768px) {
-  /* Prevent horizontal screen overflow */
-  body, html {
-    overflow-x: hidden !important;
-  }
-
   .app-container {
-    width: 100% !important;
     flex-direction: column;
   }
-
-  /* Mobile Header & Navigation Layout */
-  header {
-    padding: 16px 20px !important;
-    flex-direction: column !important;
-    gap: 16px !important;
-  }
-
-  header nav {
-    flex-wrap: wrap !important;
-    justify-content: center !important;
-    gap: 12px 16px !important;
-  }
-
-  /* Scale down large "DISCOVERING" Hero Title */
-  h1 {
-    font-size: 28px !important;
-    letter-spacing: 0.08em !important;
-  }
-
-  /* Convert 3-Column Feature Cards Grid to 1-Column Vertical Stack */
-  section[style*="repeat(3, 1fr)"] {
-    grid-template-columns: 1fr !important;
-    gap: 16px !important;
-  }
-
-  /* Main Canvas & Form Cards */
-  .main-canvas {
+  
+  .sidebar {
     width: 100% !important;
+    height: auto;
+    padding: 12px 16px;
+  }
+  
+  .main-canvas {
+    width: 100vw !important;
     padding: 20px 16px !important;
   }
-
+  
   .two-column-grid,
-  .two-column-cards-grid {
+  .two-column-cards-grid,
+  .req-found-grid {
     grid-template-columns: 1fr !important;
+  }
+  
+  .stepper-bar {
+    flex-direction: column;
+    gap: 8px;
   }
 }
