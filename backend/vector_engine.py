@@ -1,22 +1,38 @@
-import faiss
+import os
+import requests
 import numpy as np
-from sentence_transformers import SentenceTransformer
-
-# Load all-MiniLM-L6-v2 SentenceTransformer model (384-dimensional vector space)
-print("Loading all-MiniLM-L6-v2 Sentence Transformer model...")
-embedder = SentenceTransformer("all-MiniLM-L6-v2")
+import faiss
 
 VECTOR_DIMENSION = 384
+HF_API_URL = "https://api-inference.huggingface.co/pipeline/feature-extraction/sentence-transformers/all-MiniLM-L6-v2"
+HF_TOKEN = os.getenv("HF_TOKEN", "")  # Optional: set in Render Environment Variables if created
 
 
 def generate_embedding(text: str) -> np.ndarray:
-    """Converts text into a normalized 384-dimensional L2 vector."""
+    """Converts text into a normalized 384-dimensional L2 vector via Hugging Face Inference API."""
     if not text or len(text.strip()) == 0:
         return np.zeros((1, VECTOR_DIMENSION), dtype=np.float32)
 
-    embedding = embedder.encode([text], convert_to_numpy=True)
-    faiss.normalize_L2(embedding)  # L2 normalization for Cosine similarity
-    return embedding.astype(np.float32)
+    headers = {"Authorization": f"Bearer {HF_TOKEN}"} if HF_TOKEN else {}
+    payload = {
+        "inputs": text,
+        "options": {"wait_for_model": True}
+    }
+
+    try:
+        response = requests.post(HF_API_URL, headers=headers, json=payload, timeout=10)
+        if response.status_code == 200:
+            raw_vec = response.json()
+            # Convert response list to numpy array and reshape to (1, 384)
+            embedding = np.array(raw_vec, dtype=np.float32).reshape(1, VECTOR_DIMENSION)
+            faiss.normalize_L2(embedding)  # L2 normalization for Cosine similarity
+            return embedding
+        else:
+            print(f"HF API Warning (Status {response.status_code}): Falling back to zero vector.")
+            return np.zeros((1, VECTOR_DIMENSION), dtype=np.float32)
+    except Exception as e:
+        print(f"HF API Error: {e}")
+        return np.zeros((1, VECTOR_DIMENSION), dtype=np.float32)
 
 
 def create_faiss_index() -> faiss.IndexFlatIP:
@@ -61,8 +77,8 @@ def calculate_semantic_similarity(candidate_skills: list, required_skill: str, t
 
     # Search top 1 nearest skill vector
     scores, indices = index.search(req_vec, 1)
-    best_score = float(scores)
-    best_match_idx = int(indices)
+    best_score = float(scores[0][0]) if isinstance(scores, np.ndarray) and scores.ndim > 1 else float(scores)
+    best_match_idx = int(indices[0][0]) if isinstance(indices, np.ndarray) and indices.ndim > 1 else int(indices)
     matched_phrase = candidate_skills[best_match_idx]
 
     if best_score >= threshold:
@@ -72,4 +88,4 @@ def calculate_semantic_similarity(candidate_skills: list, required_skill: str, t
 
 
 if __name__ == "__main__":
-    print("Vector Engine Module Ready!")
+    print("Vector Engine Module Ready (API-powered)!")
