@@ -716,7 +716,7 @@ export default function App() {
         }}>
           {/* Main Display Title */}
           <h1 style={{
-            fontSize: '56px',
+            fontSize: 'clamp(28px, 6vw, 56px)',
             fontWeight: '300',
             letterSpacing: '0.22em',
             margin: '0 0 28px 0',
@@ -771,7 +771,7 @@ export default function App() {
           margin: '0 auto 80px auto',
           padding: '0 24px',
           display: 'grid',
-          gridTemplateColumns: 'repeat(3, 1fr)',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
           gap: '24px',
           zIndex: 10,
           position: 'relative'
